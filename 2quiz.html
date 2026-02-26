@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Grammar Quiz - 20 Questions</title>
+<style>
+body {
+    font-family: Arial;
+    background: #f0f2f5;
+    padding: 20px;
+}
+.quiz-box {
+    background: white;
+    padding: 20px;
+    border-radius: 10px;
+    width: 800px;
+    margin: auto;
+    box-shadow: 0 0 10px gray;
+}
+.correct { color: green; font-weight: bold; }
+.wrong { color: red; font-weight: bold; }
+button {
+    padding: 10px 20px;
+    margin-top: 20px;
+    background: #4CAF50;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+}
+</style>
+</head>
+<body>
+
+<div class="quiz-box">
+<h2>English Grammar Quiz (20 Questions)</h2>
+
+<form id="quizForm"></form>
+
+<button onclick="checkAnswers()">Submit</button>
+<h3 id="score"></h3>
+
+</div>
+
+<script>
+
+const questions = [
+{q:"1. She ___ to school every day.", options:["go","goes","going"], answer:1},
+{q:"2. They ___ playing now.", options:["are","is","was"], answer:0},
+{q:"3. I ___ my homework yesterday.", options:["finish","finished","finishing"], answer:1},
+{q:"4. He ___ call you tomorrow.", options:["will","did","does"], answer:0},
+{q:"5. The baby sleeps ___.", options:["quiet","quietly","quietness"], answer:1},
+{q:"6. We ___ TV when lights went off.", options:["was watching","were watching","are watching"], answer:1},
+{q:"7. She ___ dinner now.", options:["cooks","is cooking","cooked"], answer:1},
+{q:"8. They ___ to Chennai next week.", options:["will go","go","went"], answer:0},
+{q:"9. It ___ cold yesterday.", options:["is","was","were"], answer:1},
+{q:"10. You ___ finish your work.", options:["must","may","could"], answer:0},
+{q:"11. She ___ speak French.", options:["can","might","will"], answer:0},
+{q:"12. We ___ to zoo last Sunday.", options:["go","went","going"], answer:1},
+{q:"13. The sun ___ brightly.", options:["shine","shines","shining"], answer:1},
+{q:"14. I ___ my bed daily.", options:["make","makes","making"], answer:0},
+{q:"15. He ___ swim when he was young.", options:["can","could","may"], answer:1},
+{q:"16. They ___ playing when teacher came.", options:["are","were","was"], answer:1},
+{q:"17. He ___ you later.", options:["will call","calls","called"], answer:0},
+{q:"18. Children played ___.", options:["happy","happily","happiness"], answer:1},
+{q:"19. She ___ her hands before eating.", options:["wash","washes","washing"], answer:1},
+{q:"20. The cat ___ milk now.", options:["drinks","is drinking","drank"], answer:1}
+];
+
+const form = document.getElementById("quizForm");
+
+questions.forEach((item,index)=>{
+    let html = `<p>${item.q}</p>`;
+    item.options.forEach((opt,i)=>{
+        html += `
+        <input type="radio" name="q${index}" value="${i}"> ${opt}<br>
+        `;
+    });
+    html += `<p id="result${index}"></p>`;
+    form.innerHTML += html;
+});
+
+function checkAnswers(){
+    let totalScore = 0;
+
+    questions.forEach((item,index)=>{
+        let selected = document.querySelector(`input[name="q${index}"]:checked`);
+        let result = document.getElementById(`result${index}`);
+
+        if(selected){
+            if(parseInt(selected.value) === item.answer){
+                result.innerHTML = "✅ Correct";
+                result.className = "correct";
+                totalScore++;
+            } else {
+                result.innerHTML = "❌ Wrong! Correct answer: " + item.options[item.answer];
+                result.className = "wrong";
+            }
+        } else {
+            result.innerHTML = "⚠ Please select an answer";
+            result.className = "wrong";
+        }
+    });
+
+    document.getElementById("score").innerHTML = "Your Score: " + totalScore + " / 20";
+}
+
+</script>
+
+</body>
+</html>
